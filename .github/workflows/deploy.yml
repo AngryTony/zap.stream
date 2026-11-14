@@ -53,7 +53,7 @@ jobs:
 
       - name: Reload nginx
         run: |
-          nginx -t && sudo systemctl reload nginx
+          /usr/sbin/nginx -t && sudo /usr/bin/systemctl reload nginx
 
   upstream-sync:
     runs-on: ubuntu-latest
