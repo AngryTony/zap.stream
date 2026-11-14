@@ -51,9 +51,11 @@ jobs:
         run: |
           rsync -avz --delete build/ /var/www/stream.solomonstr.com/
 
+      - name: Test nginx config
+        run: /usr/sbin/nginx -t
+
       - name: Reload nginx
-        run: |
-          /usr/sbin/nginx -t && sudo /usr/bin/systemctl reload nginx
+        run: sudo /usr/bin/systemctl reload nginx
 
   upstream-sync:
     runs-on: ubuntu-latest
