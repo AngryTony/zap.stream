@@ -32,8 +32,8 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist/
+          name: build
+          path: build/
           retention-days: 1
 
   deploy:
@@ -44,14 +44,14 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: dist
-          path: dist/
+          name: build
+          path: build/
 
       - name: Deploy to server via rsync
         uses: burnett01/rsync-deployments@7.0.1
         with:
           switches: -avz --delete
-          path: dist/
+          path: build/
           remote_path: /var/www/stream.solomonstr.com/
           remote_host: ${{ secrets.SERVER_HOST }}
           remote_user: tonyx
