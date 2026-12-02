@@ -18,7 +18,7 @@ export interface StreamProviderConfig {
 
 const DEFAULT_CONFIG: StreamProviderConfig = {
   name: "zap.stream",
-  url: "https://api-core.zap.stream/api/v1",
+  url: import.meta.env.VITE_STREAM_PROVIDER_URL || "https://api-core.zap.stream/api/v1",
   pubkey: ZAP_STREAM_PUBKEY,
   recommendations: [],
   score: 0,

@@ -21,7 +21,7 @@ export function useSortedStreams(feed: Array<TaggedNostrEvent>, oldest?: number)
       return feed
         .filter(a => a.created_at > (oldest ?? unixNow() - 7 * DAY))
         .filter(a => canPlayEvent(a))
-        .filter(a => !WHITELIST || WHITELIST.includes(getHost(a)))
+        .filter(a => !WHITELIST || WHITELIST.includes(a.pubkey) || WHITELIST.includes(getHost(a)))
     }
     return []
   }, [feed, oldest])
