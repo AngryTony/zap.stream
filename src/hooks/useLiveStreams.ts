@@ -17,13 +17,19 @@ export function useSortedStreams(feed: Array<TaggedNostrEvent>, oldest?: number)
   }
 
   const feedSorted = useMemo(() => {
-    if (feed) {
-      return feed
-        .filter(a => a.created_at > (oldest ?? unixNow() - 7 * DAY))
-        .filter(a => canPlayEvent(a))
-        .filter(a => !WHITELIST || WHITELIST.includes(a.pubkey) || WHITELIST.includes(getHost(a)))
+    if (!feed) return []
+    const feedSorted = feed
+      .filter(a => a.created_at > (oldest ?? unixNow() - 7 * DAY))
+      .filter(a => canPlayEvent(a))
+      .filter(a => !WHITELIST || WHITELIST.includes(a.pubkey) || WHITELIST.includes(getHost(a)))
+    // D1: collapse replaceable events per address (kind:pubkey:d), newest wins
+    const deduped = new Map<string, TaggedNostrEvent>()
+    for (const e of feedSorted) {
+      const addr = `${e.kind}:${e.pubkey}:${findTag(e, "d") ?? ""}`
+      const prev = deduped.get(addr)
+      if (!prev || e.created_at > prev.created_at) deduped.set(addr, e)
     }
-    return []
+    return [...deduped.values()]
   }, [feed, oldest])
 
   const live = useMemo(
