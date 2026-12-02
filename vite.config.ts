@@ -31,6 +31,9 @@ export default defineConfig({
       srcDir: "src",
       filename: "service-worker.ts",
       registerType: "autoUpdate",
+      // Branding lives in public/manifest.json (single source of truth);
+      // don't generate a second, unbranded manifest.
+      manifest: false,
       devOptions: {
         enabled: false,
         type: "module",
