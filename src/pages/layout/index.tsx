@@ -61,7 +61,7 @@ export function LayoutPage() {
   return (
     <div style={styles}>
       <Helmet>
-        <title>Home - zap.stream</title>
+        <title>Home - Zap Stream US Central</title>
       </Helmet>
 
       <HeaderNav />

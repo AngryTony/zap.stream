@@ -4,7 +4,7 @@ export function TosPage() {
   return (
     <>
       <Helmet>
-        <title>Terms of Service - zap.stream</title>
+        <title>Terms of Service - Zap Stream US Central</title>
         <meta name="description" content="Terms of Service for streaming providers used through zap.stream." />
       </Helmet>
       <div className="flex flex-col gap-6 grow w-full max-w-[72ch] mx-auto px-4 py-6">

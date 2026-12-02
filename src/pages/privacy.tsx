@@ -4,7 +4,7 @@ export function PrivacyPage() {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy - zap.stream</title>
+        <title>Privacy Policy - Zap Stream US Central</title>
         <meta
           name="description"
           content="How zap.stream and its mobile apps handle your data: what is kept, what is not, and how to ask for deletion."

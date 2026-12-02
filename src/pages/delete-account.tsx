@@ -4,7 +4,7 @@ export function DeleteAccountPage() {
   return (
     <>
       <Helmet>
-        <title>Delete your account - zap.stream</title>
+        <title>Delete your account - Zap Stream US Central</title>
         <meta
           name="description"
           content="How to delete your zap.stream account from the mobile apps and website, and what deletion does on Nostr."
