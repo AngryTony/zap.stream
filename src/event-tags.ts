@@ -9,10 +9,11 @@ export function findTag(e: NostrEvent | undefined, tag: string) {
 }
 
 export function getHost(ev: NostrEvent) {
-  const isHostTagAllowed = ev.pubkey && P_TAG_HOST_WHITELIST.includes(ev.pubkey)
-  const ret =
-    ev.tags.find(a => a[0] === "p" && a.length > 3 && a[3].toLowerCase() === "host" && isHostTagAllowed)?.[1] ??
-    ev.pubkey
+  // The `p` tag [p, hostKey, "", "host"] identifies the presenter.
+  // Trust it directly rather than falling back to the event signer (the
+  // overseer signs relayed stream events, so the whitelist check would
+  // always fail and always show the overseer as the host).
+  const ret = ev.tags.find(a => a[0] === "p" && a.length > 3 && a[3].toLowerCase() === "host")?.[1] ?? ev.pubkey
   if (!ret) {
     throw new Error("Invalid host")
   }
